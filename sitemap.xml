@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://qrnova.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://qrnova.app/generator</loc><priority>0.95</priority></url>
+  <url><loc>https://qrnova.app/scanner</loc><priority>0.9</priority></url>
+  <url><loc>https://qrnova.app/bulk</loc><priority>0.85</priority></url>
+  <url><loc>https://qrnova.app/tools</loc><priority>0.85</priority></url>
+  <url><loc>https://qrnova.app/blog</loc><priority>0.8</priority></url>
+  <url><loc>https://qrnova.app/blog/what-is-a-qr-code-and-how-does-it-work</loc><priority>0.75</priority></url>
+  <url><loc>https://qrnova.app/blog/how-to-create-a-free-qr-code-online</loc><priority>0.75</priority></url>
+  <url><loc>https://qrnova.app/blog/how-businesses-can-use-qr-codes</loc><priority>0.75</priority></url>
+  <url><loc>https://qrnova.app/blog/how-to-create-a-wifi-qr-code</loc><priority>0.75</priority></url>
+  <url><loc>https://qrnova.app/blog/static-vs-dynamic-qr-codes</loc><priority>0.75</priority></url>
+  <url><loc>https://qrnova.app/about</loc><priority>0.6</priority></url>
+  <url><loc>https://qrnova.app/contact</loc><priority>0.6</priority></url>
+  <url><loc>https://qrnova.app/faq</loc><priority>0.7</priority></url>
+  <url><loc>https://qrnova.app/privacy-policy</loc><priority>0.4</priority></url>
+  <url><loc>https://qrnova.app/terms</loc><priority>0.4</priority></url>
+  <url><loc>https://qrnova.app/disclaimer</loc><priority>0.4</priority></url>
+</urlset>
