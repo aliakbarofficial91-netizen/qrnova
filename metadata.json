@@ -1,0 +1,6 @@
+{
+  "name": "QRNOVA",
+  "description": "Create, customize, scan, bulk-generate, and export QR codes directly in your browser. Privacy-first QR platform with PWA offline support.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
