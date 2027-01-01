@@ -162,6 +162,13 @@ export function HomePage() {
               <Camera className="h-4 w-4" aria-hidden="true" />
               <span>Scan a QR Code</span>
             </Link>
+                        <Link
+              to="/business-services"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+            >
+              Business QR Services
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
           <p className="mt-6 text-xs text-slate-500 dark:text-slate-400">
             15 QR formats · PNG, JPG, SVG, WebP &amp; PDF exports · Runs locally on your device
