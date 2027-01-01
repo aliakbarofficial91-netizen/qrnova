@@ -1,3 +1,4 @@
+
 import {Link} from 'react-router-dom';
 import {
   ArrowRight,
@@ -137,17 +138,12 @@ export function HomePage() {
           <h1 className="mx-auto max-w-3xl font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight text-slate-900 dark:text-white">
             Create custom QR codes directly in your browser
           </h1>
+
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             Generate, style, scan, and bulk-export permanent QR codes for links, Wi-Fi, contacts, and print. Fast, private, and ready offline with zero account required.
           </p>
+
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-  to="/business-services"
-  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
->
-  <span>Business QR Services</span>
-  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-</Link>
             <a
               href="#qr-generator"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
@@ -155,6 +151,7 @@ export function HomePage() {
               <span>Start Generating</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
+
             <Link
               to="/scanner"
               className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
@@ -162,21 +159,23 @@ export function HomePage() {
               <Camera className="h-4 w-4" aria-hidden="true" />
               <span>Scan a QR Code</span>
             </Link>
-                        <Link
+
+            <Link
               to="/business-services"
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
             >
-              Business QR Services
+              <span>Business QR Services</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
+
           <p className="mt-6 text-xs text-slate-500 dark:text-slate-400">
             15 QR formats · PNG, JPG, SVG, WebP &amp; PDF exports · Runs locally on your device
           </p>
         </div>
       </section>
 
-      {/* Main QR Generator Immediately Below Hero */}
+      {/* Main QR Generator */}
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <QRGeneratorStudio id="qr-generator" />
       </section>
@@ -192,6 +191,7 @@ export function HomePage() {
               Select any format to jump straight into the generator with the right fields and validation ready.
             </p>
           </div>
+
           <Link
             to="/generator"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 whitespace-nowrap dark:text-indigo-400"
@@ -235,6 +235,7 @@ export function HomePage() {
               Three straightforward steps from raw link or contact data to a verified, print-ready graphic.
             </p>
           </div>
+
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {STEPS.map((step) => (
               <div key={step.number} className="border-t border-slate-200 pt-6 dark:border-slate-800">
@@ -297,6 +298,7 @@ export function HomePage() {
                 Scan, convert, resize, batch-produce, and format printable sheets without leaving QRNOVA.
               </p>
             </div>
+
             <Link
               to="/tools"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 whitespace-nowrap dark:text-indigo-400"
@@ -326,6 +328,7 @@ export function HomePage() {
                       {tool.description}
                     </p>
                   </div>
+
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
                     <span>{tool.action}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -348,6 +351,7 @@ export function HomePage() {
               Practical articles on QR code standards, print placement, security, and everyday business workflows.
             </p>
           </div>
+
           <Link
             to="/blog"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700 whitespace-nowrap dark:text-indigo-400"
@@ -371,6 +375,7 @@ export function HomePage() {
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </div>
+
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {post.category} · {post.readTime}
@@ -401,6 +406,7 @@ export function HomePage() {
               Answers about privacy, formats, offline usage, and scanning reliability.
             </p>
           </div>
+
           <Link
             to="/faq"
             className="text-sm font-semibold text-indigo-600 hover:text-indigo-700 whitespace-nowrap dark:text-indigo-400"
@@ -408,6 +414,7 @@ export function HomePage() {
             View all FAQs
           </Link>
         </div>
+
         <FAQAccordion items={FAQ_ITEMS.slice(0, 5)} />
       </section>
     </div>
