@@ -1,6 +1,9 @@
+
 import {useState} from 'react';
 import {Check, Copy, Mail} from 'lucide-react';
 import {useSEO} from '../hooks/useSEO';
+
+const supportEmail = 'aliakbarofficial91@gmail.com';
 
 export function ContactPage() {
   useSEO({
@@ -18,30 +21,48 @@ export function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
+  const emailBody = `Name: ${name}
+Customer Email: ${email}
+Topic: ${topic}
+
+Message:
+${message}`;
+
+  const formattedDraft = `To: ${supportEmail}
+Subject: [${topic}] Message from ${name}
+
+${emailBody}`;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
     if (!name.trim()) {
       setError('Please enter your name.');
       return;
     }
+
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Please enter a valid email address.');
       return;
     }
+
     if (message.trim().length < 10) {
       setError('Please enter a message of at least 10 characters.');
       return;
     }
+
     setSubmitted(true);
   };
 
-  const formattedDraft = `To: support@qrnova.app\nSubject: [${topic}] Message from ${name}\nReply-To: ${email}\n\n${message}`;
-
   const handleCopyDraft = async () => {
-    await navigator.clipboard.writeText(formattedDraft);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    try {
+      await navigator.clipboard.writeText(formattedDraft);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setError('Unable to copy. Please copy the draft manually.');
+    }
   };
 
   return (
@@ -49,8 +70,11 @@ export function ContactPage() {
       <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
         Contact Us
       </h1>
+
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-        Have feedback, spotted a bug, or want to suggest a QR workflow? Prepare your message below. Because QRNOVA operates as a privacy-first static app with no backend server, submitting formats your message ready to copy or open in your email client.
+        Have feedback, spotted a bug, or want to suggest a QR workflow?
+        Send us a message using the form below. QRNOVA opens your email
+        client so you can review and send your message.
       </p>
 
       <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12">
@@ -65,12 +89,14 @@ export function ContactPage() {
                   <input
                     id="c-name"
                     type="text"
+                    required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Morgan"
+                    placeholder="Your name"
                     className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                 </div>
+
                 <div>
                   <label htmlFor="c-email" className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Email Address
@@ -78,6 +104,7 @@ export function ContactPage() {
                   <input
                     id="c-email"
                     type="email"
+                    required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
@@ -101,6 +128,7 @@ export function ContactPage() {
                   <option>Feature Request</option>
                   <option>Privacy Question</option>
                   <option>Partnership Inquiry</option>
+                  <option>Business QR Services</option>
                 </select>
               </div>
 
@@ -111,9 +139,10 @@ export function ContactPage() {
                 <textarea
                   id="c-msg"
                   rows={5}
+                  required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Describe your question or issue clearly..."
+                  placeholder="Write your message here..."
                   className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>
@@ -136,20 +165,24 @@ export function ContactPage() {
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
                 Your message draft is ready
               </h2>
+
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Since QRNOVA does not send form submissions to a remote database, copy this formatted draft or launch your default email app to send it.
+                Review your message and send it using your email app.
               </p>
+
               <pre className="whitespace-pre-wrap rounded-xl bg-slate-50 p-4 font-mono text-xs text-slate-800 dark:bg-slate-950 dark:text-slate-200">
                 {formattedDraft}
               </pre>
+
               <div className="flex flex-wrap gap-2">
                 <a
-                  href={`mailto:support@qrnova.app?subject=${encodeURIComponent(`[${topic}] ${name}`)}&body=${encodeURIComponent(message)}`}
+                  href={`mailto:${supportEmail}?subject=${encodeURIComponent(`[${topic}] Message from ${name}`)}&body=${encodeURIComponent(emailBody)}`}
                   className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-4 py-2 text-xs font-semibold text-white"
                 >
                   <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                   Open Email Client
                 </a>
+
                 <button
                   type="button"
                   onClick={handleCopyDraft}
@@ -158,9 +191,13 @@ export function ContactPage() {
                   {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? 'Copied' : 'Copy Draft'}
                 </button>
+
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => {
+                    setSubmitted(false);
+                    setError(null);
+                  }}
                   className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
                 >
                   Edit Message
@@ -172,12 +209,19 @@ export function ContactPage() {
 
         <aside className="space-y-4 md:col-span-4">
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white">Direct Email</h2>
-            <p className="mt-1.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">
-              support@qrnova.app
-            </p>
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              Direct Email
+            </h2>
+
+            <a
+              href={`mailto:${supportEmail}`}
+              className="mt-1.5 inline-block break-all font-mono text-xs text-indigo-600 dark:text-indigo-400"
+            >
+              {supportEmail}
+            </a>
+
             <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Update this placeholder email address with your live domain inbox when deploying QRNOVA to production.
+              Contact QRNOVA for support, feedback, business inquiries, and QR services.
             </p>
           </div>
         </aside>
