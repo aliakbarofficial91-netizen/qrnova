@@ -141,6 +141,13 @@ export function HomePage() {
             Generate, style, scan, and bulk-export permanent QR codes for links, Wi-Fi, contacts, and print. Fast, private, and ready offline with zero account required.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+  to="/business-services"
+  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+>
+  <span>Business QR Services</span>
+  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+</Link>
             <a
               href="#qr-generator"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
