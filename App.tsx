@@ -5,6 +5,7 @@ import {Footer} from './components/Footer';
 import {OfflineIndicator} from './components/OfflineIndicator';
 import {useTheme} from './hooks/useTheme';
 import {HomePage} from './pages/HomePage';
+import {BusinessServicesPage} from './pages/BusinessServicesPage';
 import {GeneratorPage} from './pages/GeneratorPage';
 import {ScannerPage} from './pages/ScannerPage';
 import {BulkGeneratorPage} from './pages/BulkGeneratorPage';
